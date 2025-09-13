@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Variedades Claudia — Tienda Física en Candelaria</title>
+  <meta name="description" content="Variedades Claudia: pestañas, pelucas, accesorios, ropa, uñas, maquillaje y más. CRA 8E 22-27 B/DALIAS SECTOR 7, Candelaria, Valle del Cauca. Tel: 3178723505" />
+  <style>
+    :root{
+      --accent:#ff69b4;
+      --bg:#fff0f5;
+      --muted:#666;
+      --card-border:#fde8f2;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system,"Segoe UI",Roboto,Arial;margin:0;color:#222;background:var(--bg)}
+    .container{max-width:var(--max-width);margin:0 auto;padding:18px}
+    header{background:#fff;border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:40}
+    .header-inner{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #fff}
+    .brand h1{margin:0;color:var(--accent);font-size:20px}
+    .main-nav a{margin-left:12px;color:#333;text-decoration:none;font-weight:600}
+    .hero{display:flex;gap:18px;padding:20px;margin-top:14px;background:linear-gradient(180deg, rgba(255,105,180,0.06), rgba(255,182,193,0.08));border-radius:12px}
+    .hero-left{flex:1}
+    .lead{color:var(--muted);margin:0 0 12px 0}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .sections{background:#fff;padding:16px;border-radius:10px;border:1px solid #fff}
+    .section{margin-bottom:28px}
+    .section h3{margin:0 0 6px 0;color:var(--accent);font-size:18px}
+    .section p{margin:0 0 12px 0;color:var(--muted)}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+    .card{background:#fff;border:1px solid var(--card-border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+    .card img{width:100%;height:130px;object-fit:cover;border-radius:8px;background:#fff0f6}
+    .title{font-size:14px;margin:0;font-weight:700;color:#222}
+    .price{font-weight:700;color:var(--accent)}
+    .meta{font-size:12px;color:var(--muted)}
+    select,input[type=number]{padding:6px;border-radius:6px;border:1px solid #eee}
+    .card-controls{display:flex;gap:8px;align-items:center;margin-top:6px}
+    .card-controls input[type=number]{width:64px}
+    .cart{background:#fff;padding:14px;border-radius:10px;border:1px solid var(--card-border);position:sticky;top:90px;height:fit-content}
+    .cart h3{margin:0 0 12px 0;color:var(--accent)}
+    .cart-list{max-height:420px;overflow:auto;margin-bottom:12px}
+    .cart-item{display:flex;gap:10px;align-items:center;border-bottom:1px dashed #f7e1ee;padding:8px 0}
+    .cart-item img{width:50px;height:50px;object-fit:cover;border-radius:6px}
+    .cart-total{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800}
+    .small{font-size:13px;color:var(--muted)}
+    .about,.contact{margin-top:18px;background:#fff;padding:14px;border-radius:10px;border:1px solid var(--card-border)}
+    footer{margin-top:22px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid #eee}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);padding:20px}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-content{background:#fff;padding:18px;border-radius:12px;max-width:720px;width:100%;position:relative}
+    .modal-close{position:absolute;top:8px;right:8px;border:none;background:transparent;font-size:22px;cursor:pointer}
+    .pay-grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .pay-option{flex:1;min-width:160px;border:1px dashed #ffd3ea;padding:12px;border-radius:8px;cursor:pointer}
+    .pay-option.selected{background:linear-gradient(90deg,#fff0f5,#ffe6f8);border:1px solid #ffb3dd}
+    .pay-label{font-weight:700;color:var(--accent);margin-bottom:6px}
+    .note{font-size:13px;color:#666;margin-top:8px}
+    .location-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .summary-box{background:#fff;padding:12px;border-radius:8px;border:1px solid var(--card-border);margin-top:12px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.cart{position:static;top:auto}.hero{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- si tienes logo, ponlo en img/logo.png -->
+        <img src="img/logo.png" alt="Logo Variedades Claudia" onerror="this.src='https://via.placeholder.com/64?text=VC'">
+        <div>
+          <h1>VARIEDADES CLAUDIA</h1>
+          <div class="small">CRA 8E 22-27 B/DALIAS SECTOR 7 — Candelaria, Valle del Cauca</div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO + Resumen -->
+    <section class="hero" aria-label="Presentación">
+      <div class="hero-left">
+        <h2>Bienvenid@ a Variedades Claudia</h2>
+        <p class="lead">Tu tienda local de belleza, moda y accesorios en Candelaria. Aquí encontrarás pestañas, pelucas, extensiones, maquillaje, ropa y accesorios con atención cercana y envío a domicilio.</p>
+
+        <!-- Botones de agendamiento -->
+        <div class="hero-actions">
+          <button class="btn" id="btnPegado">Agendar Pegado de Pestañas</button>
+          <button class="btn ghost" id="btnRegalos">Agendar Regalos Personalizados</button>
+        </div>
+
+        <!-- Resúmenes debajo de cada botón -->
+        <div class="summary-box" style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <h4 style="margin:0;color:var(--accent)">Pegado de Pestañas</h4>
+            <p class="small" style="margin-top:6px">Servicios: pelo a pelo, punto x punto, pestañas enteras. Atención profesional, materiales seguros y acabado natural. Duración aproximada: 60–90 minutos dependiendo del servicio.</p>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <h4 style="margin:0;color:var(--accent)">Regalos Personalizados</h4>
+            <p class="small" style="margin-top:6px">Arreglos: anchetas, cajas sorpresa y ramos. Personalizamos por ocasión (cumpleaños, aniversario, baby shower). Tiempo de armado: 24–72 horas según complejidad.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true"></div>
+    </section>
+
+    <div class="grid">
+      <section class="sections" id="productos" aria-live="polite">
+        <!-- Las secciones y productos se generan por JS -->
+      </section>
+
+      <aside class="cart" aria-label="Carrito">
+        <h3>Carrito</h3>
+        <div id="cartList" class="cart-list"><div class="small">Tu carrito está vacío — añade productos</div></div>
+
+        <label class="small">Calcula envío por zona o ingresando tu dirección</label>
+        <div class="location-row">
+          <select id="locationSelect" aria-label="Seleccionar ubicación" style="flex:1;padding:8px;border-radius:6px;border:1px solid #eee">
+            <option value="candelaria_centro" data-price="5000">Candelaria — Centro (5.000)</option>
+            <option value="candelaria_periferia" data-price="7000">Candelaria — Periferia (7.000)</option>
+            <option value="cali_norte" data-price="10000">Cali — Norte (10.000)</option>
+            <option value="cali_sur" data-price="12000">Cali — Sur (12.000)</option>
+            <option value="otro" data-price="15000">Otras zonas (15.000)</option>
+          </select>
+        </div>
+
+        <div style="margin-top:8px">
+          <input type="text" id="addressInput" placeholder="Ingresa tu dirección para calcular envío (opcional)" style="width:100%;padding:8px;border-radius:6px;border:1px solid #eee">
+          <button class="btn" style="width:100%;margin-top:8px" id="calcAddress">Calcular envío por dirección</button>
+          <div class="small" style="margin-top:8px;color:#555">Consejo: escribe palabras como "centro", "La Florida", "Cali norte" para que el sistema detecte la zona automáticamente.</div>
+        </div>
+
+        <div class="cart-total" style="margin-top:12px">
+          <div>Subtotal</div>
+          <div id="subtotal">$0</div>
+        </div>
+        <div class="cart-total">
+          <div>Envío</div>
+          <div id="shipping">$0</div>
+        </div>
+        <div class="cart-total">
+          <div>Total</div>
+          <div id="total">$0</div>
+        </div>
+
+        <button class="btn" id="checkout" style="width:100%;margin-top:10px">Finalizar compra</button>
+
+        <div style="margin-top:12px" class="small">
+          <div><strong>Dirección:</strong> CRA 8E 22-27 B/DALIAS SECTOR 7</div>
+          <div style="margin-top:6px"><strong>Tel:</strong> <a href="tel:+573178723505">317 872 3505</a></div>
+          <div style="margin-top:6px"><strong>WhatsApp:</strong> <a href="https://wa.me/573178723505" target="_blank">Enviar mensaje</a></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="nosotros" class="about" aria-label="Nosotros">
+      <h2 style="color:var(--accent)">Nosotros</h2>
+      <p><strong>Variedades Claudia</strong> nació para ofrecer a la comunidad productos de belleza, moda y cuidado personal con atención cercana y servicio profesional. Estamos en Candelaria, Valle del Cauca, y nos enorgullece brindar productos y servicios que hacen sentir bien a nuestros clientes.</p>
+      <p><strong>Misión:</strong> Brindar productos y servicios que cuiden la belleza y el bienestar de nuestros clientes, con atención humana y opciones de pago seguras.</p>
+      <p><strong>Visión:</strong> Ser la tienda referente del Valle del Cauca en belleza y accesorios.</p>
+      <p><strong>Valores:</strong> Calidad, honestidad, cercanía y dedicación.</p>
+    </section>
+
+    <section id="contacto" class="contact" aria-label="Contacto">
+      <h2 style="color:var(--accent)">Contacto</h2>
+      <p><strong>Teléfono:</strong> <a href="tel:+573178723505">317 872 3505</a></p>
+      <p><strong>Dirección:</strong> CRA 8E 22-27 B/DALIAS SECTOR 7, Candelaria, Valle del Cauca</p>
+      <p><strong>Horario web:</strong> Lunes a Viernes 10:00 AM - 5:00 PM</p>
+      <p>
+        <strong>Síguenos:</strong>
+        <a href="https://www.facebook.com" target="_blank" style="color:var(--accent)">Facebook</a> ·
+        <a href="https://www.instagram.com" target="_blank" style="color:var(--accent)">Instagram</a> ·
+        <a href="https://wa.me/573178723505" target="_blank" style="color:var(--accent)">WhatsApp</a>
+      </p>
+    </section>
+
+    <footer>
+      © Variedades Claudia — CRA 8E 22-27 B/DALIAS SECTOR 7 — Tel: 317 872 3505
+    </footer>
+  </main>
+
+  <!-- Modal: Checkout / Selección de pago -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <div id="modalBody">
+        <!-- relleno desde JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===========================
+       Configuración y utilidades
+       =========================== */
+    const SECTIONS = [
+      { id:'pestanias', title:'Pestañas', desc:'Pestañas pelo a pelo, punto x punto, enteras, clásicas, americanas; kits y pegantes.' },
+      { id:'pelucas', title:'Pelucas y Extensiones', desc:'Pelucas, extensiones, moñas y accesorios para fijarlas.' },
+      { id:'cabello', title:'Productos para el Cabello', desc:'Moñas, cauchitos, peinetas, gorros, peines y accesorios.' },
+      { id:'ropa', title:'Ropa y Pijamas', desc:'Ropa para niños y adultos, pijamas y gorras.' },
+      { id:'unas', title:'Uñas', desc:'Esmaltes, cortaúñas, limas y kits de cuidado de uñas.' },
+      { id:'maquillaje', title:'Maquillaje', desc:'Bases, labiales, sombras, brochas y accesorios.' },
+      { id:'lociones', title:'Lociones', desc:'Lociones, fragancias y productos corporales.' },
+      { id:'facial', title:'Faciales y Corporales', desc:'Cremas, exfoliantes y cuidado facial y corporal.' }
+    ];
+
+    // tabla de zonas y keywords para detección por dirección
+    const ZONES = [
+      { key: 'candelaria_centro', name: 'Candelaria Centro', price: 5000, keywords: ['centro','candelaria centro'] },
+      { key: 'candelaria_periferia', name: 'Candelaria Periferia', price: 7000, keywords: ['periferia','la florida','villa'] },
+      { key: 'cali_norte', name: 'Cali Norte', price: 10000, keywords: ['cali norte','norte'] },
+      { key: 'cali_sur', name: 'Cali Sur', price: 12000, keywords: ['cali sur','sur'] },
+      { key: 'otro', name: 'Otro', price: 15000, keywords: [] }
+    ];
+
+    const money = n => '$' + Number(n).toLocaleString('es-CO');
+    function shuffle(a){ return a.sort(()=>Math.random()-0.5); }
+    function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+    /* ===========================
+       Generar 60 productos por sección
+       =========================== */
+    function generateProducts(sectionId, count = 60) {
+      const colorsPool = ['Negro','Café','Rubio','Marrón','Rojo','Rosa','Blanco','Beige','Multicolor'];
+      const arr = [];
+      for (let i = 1; i <= count; i++) {
+        const price = Math.floor(3000 + Math.random() * 70000);
+        const stock = Math.random() > 0.12 ? Math.floor(1 + Math.random() * 20) : 0;
+        const colors = shuffle(colorsPool).slice(0, Math.max(1, Math.floor(1 + Math.random() * 4)));
+        arr.push({
+          id: `${sectionId}-${i}`,
+          name: `${capitalize(sectionId)} ${i}`,
+          price,
+          stock,
+          colors,
+          img: `https://via.placeholder.com/400x400.png?text=${encodeURIComponent(sectionId+'+'+i)}`
+        });
+      }
+      return arr;
+    }
+
+    const store = {};
+    SECTIONS.forEach(s => store[s.id] = generateProducts(s.id, 60));
+    const CART = {};
+
+    /* ===========================
+       Render secciones y productos
+       =========================== */
+    const sectionsContainer = document.getElementById('productos');
+    SECTIONS.forEach(sec => {
+      const secEl = document.createElement('div');
+      secEl.className = 'section';
+      secEl.innerHTML = `<h3>${sec.title}</h3><p>${sec.desc}</p><div class="products" id="prod-${sec.id}" aria-live="polite"></div>`;
+      sectionsContainer.appendChild(secEl);
+      renderProducts(sec.id);
+    });
+
+    function renderProducts(sectionId) {
+      const container = document.getElementById('prod-' + sectionId);
+      store[sectionId].forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="title">${p.name}</div>
+          <div class="price">${money(p.price)}</div>
+          <div class="meta">${p.stock>0 ? 'Stock: '+p.stock : '<strong style="color:#d23">Agotado</strong>'}</div>
+          <label class="small">Tonos / Colores</label>
+          <select class="color-select" aria-label="Seleccionar color">${p.colors.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
+          <div class="card-controls">
+            <input type="number" class="qty" value="1" min="1" aria-label="Cantidad" />
+            <button class="btn add" data-id="${p.id}" ${p.stock===0?'disabled':''}>Añadir</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* ===========================
+       Carrito
+       =========================== */
+    function addToCart(product, qty = 1, color = null) {
+      const available = product.stock || 0;
+      const key = product.id + '|' + (color || 'sin-color');
+      const existingQty = CART[key] ? CART[key].qty : 0;
+      if (existingQty + qty > available) {
+        alert('No hay suficiente stock disponible para ese producto y color.');
+        return;
+      }
+      if (CART[key]) CART[key].qty += qty;
+      else CART[key] = { id: product.id, name: product.name, price: product.price, img: product.img, qty, color };
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const list = document.getElementById('cartList');
+      list.innerHTML = '';
+      const keys = Object.keys(CART);
+      if (keys.length === 0) {
+        list.innerHTML = '<div class="small">Tu carrito está vacío — añade productos</div>';
+        updateTotal();
+        return;
+      }
+      keys.forEach(k => {
+        const it = CART[k];
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${it.img}" alt="${it.name}" />
+          <div style="flex:1">
+            <div style="font-weight:700">${it.name}</div>
+            <div class="small">Color: ${it.color || '—'}</div>
+            <div class="small">${money(it.price)} c/u</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <button class="small inc" data-key="${k}" aria-label="Incrementar">+</button>
+            <div>${it.qty}</div>
+            <button class="small dec" data-key="${k}" aria-label="Disminuir">-</button>
+          </div>
+          <div style="margin-left:8px">${money(it.price * it.qty)}</div>
+          <button class="small remove" data-key="${k}" aria-label="Eliminar">x</button>
+        `;
+        list.appendChild(row);
+      });
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const locationElem = document.getElementById('locationSelect');
+      const shipping = Number(locationElem.selectedOptions[0].dataset.price) || 0;
+      let subtotal = 0;
+      Object.values(CART).forEach(it => subtotal += it.price * it.qty);
+      document.getElementById('subtotal').textContent = money(subtotal);
+      document.getElementById('shipping').textContent = money(shipping);
+      document.getElementById('total').textContent = money(subtotal + shipping);
+    }
+
+    /* Delegación de eventos para añadir, inc/dec/remove */
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('add')) {
+        const card = e.target.closest('.card');
+        const id = e.target.dataset.id;
+        let product = null;
+        for (const s of Object.keys(store)) {
+          const found = store[s].find(x => x.id === id);
+          if (found) { product = found; break; }
+        }
+        if (!product) { alert('Producto no encontrado'); return; }
+        if (product.stock === 0) { alert('Producto agotado'); return; }
+        const qty = Math.max(1, parseInt(card.querySelector('.qty').value) || 1);
+        const color = card.querySelector('.color-select').value;
+        addToCart(product, qty, color);
+      }
+
+      if (e.target.classList.contains('inc')) {
+        const k = e.target.dataset.key; CART[k].qty++; updateCartUI();
+      }
+      if (e.target.classList.contains('dec')) {
+        const k = e.target.dataset.key; CART[k].qty = Math.max(1, CART[k].qty - 1); updateCartUI();
+      }
+      if (e.target.classList.contains('remove')) {
+        const k = e.target.dataset.key; delete CART[k]; updateCartUI();
+      }
+    });
+
+    document.getElementById('locationSelect').addEventListener('change', updateTotal);
+
+    /* ===========================
+       Dirección -> detectar zona automáticamente
+       =========================== */
+    document.getElementById('calcAddress').addEventListener('click', () => {
+      const addr = (document.getElementById('addressInput').value || '').toLowerCase();
+      if (!addr.trim()) { alert('Escribe tu dirección para que podamos calcular el envío.'); return; }
+      // buscar palabras clave en ZONES
+      let found = ZONES.find(z => z.key === 'otro'); // default
+      for (const z of ZONES) {
+        for (const kw of z.keywords) {
+          if (kw && addr.includes(kw)) { found = z; break; }
+        }
+        if (found && found.key !== 'otro' && addr.includes(found.key.replace('_',' '))) break;
+      }
+      // heurística adicional
+      if (found.key === 'otro') {
+        if (addr.includes('centro')) found = ZONES.find(z=>z.key==='candelaria_centro');
+        else if (addr.includes('periferia') || addr.includes('florida') || addr.includes('la florida')) found = ZONES.find(z=>z.key==='candelaria_periferia');
+        else if (addr.includes('cali') && addr.includes('norte')) found = ZONES.find(z=>z.key==='cali_norte');
+        else if (addr.includes('cali') && addr.includes('sur')) found = ZONES.find(z=>z.key==='cali_sur');
+      }
+      // seleccionar en select
+      const sel = document.getElementById('locationSelect');
+      for (let i=0;i<sel.options.length;i++){
+        if (sel.options[i].value === found.key) { sel.selectedIndex = i; break; }
+      }
+      updateTotal();
+      alert(`Envío calculado para: ${found.name} — ${money(found.price)}. Si la dirección no coincide, puedes escoger otra zona manualmente.`);
+    });
+
+    /* ===========================
+       Checkout (modal) — Nequi + Efectivo
+       =========================== */
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    document.getElementById('checkout').addEventListener('click', () => {
+      const keys = Object.keys(CART);
+      if (keys.length === 0) { alert('Tu carrito está vacío'); return; }
+      let subtotal = 0;
+      let html = '<h2>Confirmar pedido</h2>';
+      html += '<div style="max-height:240px;overflow:auto;border:1px solid #fde4f0;padding:8px;border-radius:6px">';
+      Object.values(CART).forEach(it => {
+        html += `<div style="margin-bottom:6px"><strong>${it.name}</strong> x${it.qty} — ${money(it.price*it.qty)}<br><span class="small">Color: ${it.color || '—'}</span></div>`;
+        subtotal += it.price * it.qty;
+      });
+      html += '</div>';
+      const shipping = Number(document.getElementById('locationSelect').selectedOptions[0].dataset.price) || 0;
+      const total = subtotal + shipping;
+      html += `<p style="margin-top:10px">Envío (según zona seleccionada): <strong>${money(shipping)}</strong></p>`;
+      html += `<p><strong>Total a pagar: ${money(total)}</strong></p>`;
+      html += '<p>Elige la forma de pago:</p>';
+      html += 
+        `<div class="pay-grid">
+          <div class="pay-option" data-method="Nequi" id="optNequi">
+            <div class="pay-label">Nequi</div>
+            <div class="small">Paga a nuestro número Nequi y envía comprobante por WhatsApp.</div>
+            <div class="note">Número: <strong>301 637 812</strong> (Nilfa Paula)</div>
+          </div>
+          <div class="pay-option" data-method="Efectivo" id="optEfectivo">
+            <div class="pay-label">Efectivo</div>
+            <div class="small">Pago en efectivo al momento de la entrega.</div>
+          </div>
+        </div>`;
+      html += `<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="confirmPay">Enviar pedido por WhatsApp</button><button class="btn" id="cancelPay" style="background:#ccc;color:#222">Cancelar</button></div>`;
+      openModal(html);
+
+      document.querySelectorAll('.pay-option').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          document.querySelectorAll('.pay-option').forEach(x=>x.classList.remove('selected'));
+          el.classList.add('selected');
+        });
+      });
+      document.getElementById('confirmPay').addEventListener('click', confirmPayment);
+      document.getElementById('cancelPay').addEventListener('click', closeModal);
+    });
+
+    function confirmPayment(){
+      const selected = document.querySelector('.pay-option.selected');
+      if(!selected){ alert('Selecciona una forma de pago para continuar'); return; }
+      const method = selected.dataset.method;
+      let subtotal = 0;
+      let itemsText = '';
+      Object.values(CART).forEach(it => {
+        itemsText += `- ${it.name} x${it.qty} (${it.color || '—'}) = ${money(it.price*it.qty)}%0A`;
+        subtotal += it.price * it.qty;
+      });
+      const shipping = Number(document.getElementById('locationSelect').selectedOptions[0].dataset.price) || 0;
+      const total = subtotal + shipping;
+      let paymentNote = method;
+      if(method === 'Nequi') paymentNote += ' — Nequi 301 637 812 (Nilfa Paula). Enviar comprobante por WhatsApp.';
+      if(method === 'Efectivo') paymentNote += ' — Pago en efectivo al recibir el pedido.';
+      const msg = `Hola, quiero hacer el siguiente pedido:%0A${itemsText}%0AEnvío: ${money(shipping)}%0ATotal: ${money(total)}%0AForma de pago: ${paymentNote}%0A%0APor favor confirmar dirección y horario de entrega.`;
+      closeModal();
+      window.open('https://wa.me/573178723505?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function openModal(html){
+      modalBody.innerHTML = html;
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      modalBody.innerHTML = '';
+    }
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeModal(); });
+
+    /* Delegación para botones "Añadir" desde tarjetas (segundo método seguro) */
+    document.addEventListener('click', function(e){
+      if(e.target.classList.contains('add')){
+        const id = e.target.dataset.id;
+        let product = null;
+        for(const s of Object.keys(store)){
+          const found = store[s].find(x=>x.id === id);
+          if(found) { product = found; break; }
+        }
+        if(!product) return alert('Producto no encontrado');
+        if(product.stock === 0) return alert('Producto agotado');
+        const card = e.target.closest('.card');
+        const qty = Math.max(1, parseInt(card.querySelector('.qty').value) || 1);
+        const color = card.querySelector('.color-select').value;
+        addToCart(product, qty, color);
+      }
+    });
+
+    /* Botones de agendamiento en hero */
+    document.getElementById('btnPegado').addEventListener('click', ()=>{
+      const msg = encodeURIComponent('Hola, quiero agendar un servicio de pegado de pestañas (pelo a pelo / punto x punto / enteras). ¿Tienen disponibilidad?');
+      window.open('https://wa.me/573178723505?text=' + msg, '_blank');
+    });
+    document.getElementById('btnRegalos').addEventListener('click', ()=>{
+      const msg = encodeURIComponent('Hola, quiero información y cotización sobre regalos personalizados (anchetas, cajas, ramos). ¿Qué opciones tienen?');
+      window.open('https://wa.me/573178723505?text=' + msg, '_blank');
+    });
+
+    /* Previene selección molesta al hacer doble click en botones */
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('mousedown', e=>e.preventDefault()));
+
+    /* Inicializar totales */
+    updateCartUI();
+  </script>
+</body>
+</html>
